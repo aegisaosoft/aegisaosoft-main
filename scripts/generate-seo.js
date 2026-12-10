@@ -47,14 +47,13 @@ const sitemap = [
 ].join('\n');
 
 /*
- * Everything is crawlable except the two addresses that work but have no business in a result
- * page. They carry `noindex` as well — robots.txt only stops the crawl, and an address that is
- * never crawled can still be indexed from a link somewhere else.
+ * Everything is crawlable, the noindex pages included. Their `noindex` is what keeps them out of
+ * results, and Google only sees it if it may fetch the page: a Disallow here hid the tag, left
+ * the address indexable from links elsewhere, and earned a "Blocked by robots.txt" report.
  */
 const robots = [
   'User-agent: *',
   'Allow: /',
-  ...seo.pages.filter((page) => page.noindex).map((page) => `Disallow: ${page.path}`),
   '',
   `Sitemap: ${SITE}/sitemap.xml`,
   '',

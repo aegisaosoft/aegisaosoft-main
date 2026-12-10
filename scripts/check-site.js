@@ -109,6 +109,12 @@ const titleOf = (html) => {
       fail(`sitemap.xml has ${listedCount} urls, expected ${indexable} — regenerate it`);
     }
     if (!robots.includes(`Sitemap: ${SITE}/sitemap.xml`)) fail('robots.txt does not name the sitemap');
+    // A Disallow on a noindex page hides the tag from Google: the page must stay crawlable.
+    for (const page of seo.pages.filter((p) => p.noindex)) {
+      if (new RegExp(`^Disallow:\\s*${page.path}\\s*$`, 'm').test(robots)) {
+        fail(`robots.txt disallows ${page.path}, so Google cannot see its noindex`);
+      }
+    }
   }
 
   /*
